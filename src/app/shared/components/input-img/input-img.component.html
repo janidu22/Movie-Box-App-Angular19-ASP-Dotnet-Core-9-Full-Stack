@@ -1,0 +1,22 @@
+<h4>{{ title }}</h4>
+
+<div>
+  <button type="button" mat-raised-button (click)="inputFile.click()">
+    Select Image
+  </button>
+  <input
+    type="file"
+    style="display: none"
+    #inputFile
+    accept="image/*"
+    (change)="change($event)"
+  />
+</div>
+
+<div>
+  @if(imageBase64){
+  <img [src]="imageBase64" alt="Actor Image" width="179px " width="280px" />
+  }@else if (imageUrl) {
+     <img [src]="imageUrl" alt="Actor Image" width="179px " width="280px" />
+  }
+</div>

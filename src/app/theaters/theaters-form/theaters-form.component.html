@@ -1,0 +1,19 @@
+<form [formGroup]="form" (submit)="saveChanges()">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput type="text" [formControl]="form.controls.name" />
+    <mat-error>{{ displayValidationForName() }}</mat-error>
+  </mat-form-field>
+
+  <h4>select the location of the movie theater</h4>
+  <app-map
+    [initialCoordinate]="initialCoordinate"
+    (coordinateSelected)="handleCoordinateSelection($event)"
+  ></app-map>
+  <div class="buttons-container">
+    <button type="submit" mat-flat-button [disabled]="form.invalid">
+      Save Changes
+    </button>
+    <a routerLink="/theaters" mat-raised-button>Cancel</a>
+  </div>
+</form>

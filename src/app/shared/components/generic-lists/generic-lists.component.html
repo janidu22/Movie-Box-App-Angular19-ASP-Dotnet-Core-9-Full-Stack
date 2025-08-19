@@ -1,0 +1,23 @@
+@if(!elements) {
+<img
+  src="https://upload.wikimedia.org/wikipedia/commons/b/b1/Loading_icon.gif"
+  alt=""
+/>
+}@else if (elements.length === 0) {
+
+<span #empty><ng-content select="[empty]"></ng-content></span>
+
+@if(!empty.innerHTML.trim()){
+<h4
+  style="
+    font-size: 30px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS',
+      sans-serif;
+  "
+>
+  No movies to show
+</h4>
+} }@else {
+
+<ng-content select="[content]"></ng-content>
+}

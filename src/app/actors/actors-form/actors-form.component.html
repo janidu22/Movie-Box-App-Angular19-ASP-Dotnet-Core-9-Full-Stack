@@ -1,0 +1,32 @@
+<form [formGroup]="form" (submit)="saveChanges()">
+  <mat-form-field appearance="outline">
+    <mat-label>Name</mat-label>
+    <input matInput [formControl]="form.controls.name" />
+    <mat-error class="font">{{ displayValidationForName() }}</mat-error>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date Of Birth</mat-label>
+    <mat-datepicker #picker></mat-datepicker>
+    <input
+      matInput
+      [matDatepicker]="picker"
+      [formControl]="form.controls.dateOfBirth"
+    />
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-error class="font">{{ displayValidationForDob() }}</mat-error>
+  </mat-form-field>
+
+  <app-input-img
+    title="Actors Picture"
+    (selectedFile)="handleFileSelection($event)"
+    [imageUrl]="model?.image"
+  ></app-input-img>
+
+  <div class="buttons-container">
+    <button type="submit" mat-flat-button [disabled]="form.invalid">
+      Save Changes
+    </button>
+    <a mat-raised-button>Cancel</a>
+  </div>
+</form>

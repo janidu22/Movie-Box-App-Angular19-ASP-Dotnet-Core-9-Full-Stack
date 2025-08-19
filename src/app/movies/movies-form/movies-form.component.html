@@ -1,0 +1,34 @@
+<form [formGroup]="form" (submit)="saveChanges()">
+  <mat-form-field appearance="outline">
+    <mat-label>Title</mat-label>
+    <input matInput [formControl]="form.controls.title" />
+    <mat-error>{{ getErrorforTitle() }}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Release Date</mat-label>
+    <mat-datepicker #picker></mat-datepicker>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <input
+      matInput
+      [formControl]="form.controls.releaseDate"
+      [matDatepicker]="picker"
+    />
+    <mat-error>{{ getErrorforTitle() }}</mat-error>
+  </mat-form-field>
+  <mat-form-field appearance="outline">
+    <mat-label>Trailer (YT Url)</mat-label>
+    <input matInput [formControl]="form.controls.trailer" />
+  </mat-form-field>
+
+  <app-input-img
+    title="Movie's poster"
+    [imageUrl]="model?.poster"
+    (selectedFile)="handleFileSelection($event)"
+  ></app-input-img>
+  <div class="buttons-container">
+    <button mat-flat-button type="submit" [disabled]="form.invalid">
+      Save Changes
+    </button>
+    <a mat-raised-button routerLink="/">Cancel</a>
+  </div>
+</form>

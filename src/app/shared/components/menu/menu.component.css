@@ -1,0 +1,10 @@
+.fixed{
+    top: 0;
+    position: sticky;
+    position: -webkit-sticky;
+    z-index: 1000;
+
+}
+
+
+.red{color: rgb(230, 56, 56);}

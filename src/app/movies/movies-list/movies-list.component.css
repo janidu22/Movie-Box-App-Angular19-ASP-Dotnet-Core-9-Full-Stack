@@ -1,0 +1,50 @@
+.movies-container{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.movie-card{
+align-items: center;
+    justify-content: center;
+    width: 260px;
+    padding: 10px;
+
+    border: 1px solid #ddd;
+    /* Light grey border */
+    border-radius: 10px;
+    /* Rounded corners */
+    background: #fff;
+    /* White card background */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    /* Subtle shadow */
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.movie-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.movie-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.movie-card:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+h4{
+    margin: 2px;
+    text-align: center;
+}
+
+.rating-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    /* adjust as needed */
+}
